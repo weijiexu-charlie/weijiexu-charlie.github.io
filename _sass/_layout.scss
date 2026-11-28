@@ -571,13 +571,13 @@ ol.research-goals-list {
 // separation line on 南北东西路: main-text color on every screen size
 .rule-wide {
   border-top-color: var(--global-text-color);
+  margin-bottom: 3rem;        // space below the line
 }
 @media (min-width: 1025px) {
   // same width as the cover, desktop only
   .rule-wide {
     width: calc(100% + 4rem);
     margin-left: -2rem;
-    margin-bottom: 3rem;        // space below the line
   }
 }
 
