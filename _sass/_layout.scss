@@ -573,8 +573,8 @@ ol.research-goals-list {
   border-top-color: var(--global-text-color);
   margin-bottom: 3rem;        // space below the line
 }
-@media (min-width: 1025px) {
-  // same width as the cover, desktop only
+@media (min-width: 768px) {
+  // same width as the cover, desktop, and ipad only
   .rule-wide {
     width: calc(100% + 4rem);
     margin-left: -2rem;
@@ -582,7 +582,8 @@ ol.research-goals-list {
 }
 
 // space below each row of project cards, same as the gap between columns
-@media (min-width: 1025px) {
+// destop and ipad only
+@media (min-width: 768px) {
   .projects .row > * {
     margin-bottom: 15px;
   }
