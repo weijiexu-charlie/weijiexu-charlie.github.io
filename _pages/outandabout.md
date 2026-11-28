@@ -18,7 +18,7 @@ essay: true   # use 汇文正楷 for Chinese text
 <!-- <br/> -->
 
 <p align="justify">
-所读诗词不多，却总有几句，时时念着，以下便是其一：
+所读诗词不多，却总有几句，时时念着：
 </p>
 
 <p style="text-align: center;">
