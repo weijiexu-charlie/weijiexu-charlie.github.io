@@ -559,6 +559,34 @@ ol.research-goals-list {
   }
 }
 
+@media (min-width: 1025px) {
+  .cover-wide {
+    width: calc(100% + 4rem);   // 3rem extra on each side
+    max-width: none;            // override .img-fluid's max-width: 100%
+    margin-left: -2rem;         // shift left by half the extra width, so it stays centered
+  }
+}
+
+
+// separation line on 南北东西路: main-text color on every screen size
+.rule-wide {
+  border-top-color: var(--global-text-color);
+}
+@media (min-width: 1025px) {
+  // same width as the cover, desktop only
+  .rule-wide {
+    width: calc(100% + 4rem);
+    margin-left: -2rem;
+    margin-bottom: 3rem;        // space below the line
+  }
+}
+
+// space below each row of project cards, same as the gap between columns
+@media (min-width: 1025px) {
+  .projects .row > * {
+    margin-bottom: 15px;
+  }
+}
 
 
 .cover-full {
