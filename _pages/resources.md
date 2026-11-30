@@ -29,7 +29,7 @@ flush_cover: true # cover image sits directly under the menu bar
 
 <p>&nbsp;</p> 
 
-<h5> <span class="header-underline">LLM Tutorials</span> </h5> 
+<h5> <span class="header-underline">LLM TUTORIALS</span> </h5> 
 
 <!-- <p>&nbsp;</p> -->
 
