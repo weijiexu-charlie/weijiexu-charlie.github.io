@@ -34,4 +34,5 @@ flush_cover: true # cover image sits directly under the menu bar
 <!-- <p>&nbsp;</p> -->
 
 - <a href="{{ '/resources/llm-tutorial/llm4psycholinguists_part2/' | relative_url }}">LLMs for Psycholinguists (Part 2): Surprisals for controlled experiment stimuli</a>
+- <a href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">LLMs for Psycholinguists (Part 4): Attention scores</a>
 {: .resource-list }
