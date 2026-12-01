@@ -10,6 +10,7 @@
   --global-code-bg-color: #{$code-bg-color-light};
   --global-text-color: #{$black-color};
   --global-text-color-light: #{$grey-color};
+  --global-text-color-greyish: #555555;
   --global-theme-color: #{$russet-color};
   --global-hover-color: #{$russet-color};
   --global-hover-text-color: #{$white-color};
@@ -29,6 +30,8 @@
   --global-back-to-top-text-color: #{$white-color};
   --global-newsletter-bg-color: #{$white-color};
   --global-newsletter-text-color: #{$black-color};
+
+  --global-box-color-light: #F1EEE6;
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;
@@ -81,6 +84,7 @@ html[data-theme="dark"] {
   --global-bg-color: #{$grey-color-dark};
   --global-code-bg-color: #{$code-bg-color-dark};
   --global-text-color: #{$grey-color-light};
+  --global-text-color-greyish: #{$grey-color};
   --global-text-color-light: #{$grey-color};
   --global-theme-color: #{$cyan-color};
   --global-hover-color: #{$cyan-color};
@@ -100,6 +104,8 @@ html[data-theme="dark"] {
   --global-back-to-top-text-color: #{$black-color};
   --global-newsletter-bg-color: #{$grey-color-light};
   --global-newsletter-text-color: #{$grey-color-dark};
+
+  --global-box-color-light: #{$code-bg-color-dark};
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;

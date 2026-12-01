@@ -8,21 +8,28 @@ nav: false
 
 
 <div class="page-note">
-  <p>This is the Part 2 of a tutorial series for the application of LLMs in psycholinguistics:</p>
-  <ul>
-    <li><span style="display: inline-block; width: 4.0em; color: inherit; font: inherit;">Part 0:</span> Preparation</li>
-    <li><span style="display: inline-block; width: 4.0em; color: inherit; font: inherit;">Part 1:</span> Basics</li>
-    <li><span style="display: inline-block; width: 4.0em; color: inherit; font: inherit;">Part 2:</span> Surprisals for controlled experiment stimuli</li>
-    <li><span style="display: inline-block; width: 4.0em; color: inherit; font: inherit;">Part 3:</span> Surprisals for large-scale naturalistic corpus data</li>
-    <li><span style="display: inline-block; width: 4.0em; color: inherit; font: inherit;">Part 4:</span> Attention scores</li>
+  <p>This is the Part 4 of a tutorial series for the application of LLMs in psycholinguistics:</p>
+  <ul class="part-list">
+    <li><span class="part-label">Part 0:</span><span class="part-title">Preparation</span></li>
+    <li><span class="part-label">Part 1:</span><span class="part-title">Basics</span></li>
+    <li><span class="part-label">Part 2:</span><span class="part-title"><a class="page-link-in-text" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part2/' | relative_url }}">Surprisals for controlled experiment stimuli</a></span></li>
+    <li><span class="part-label">Part 3:</span><span class="part-title">Surprisals for large-scale naturalistic corpus data</span></li>
+    <li><span class="part-label">Part 4:</span><span class="part-title"><a class="page-link-in-text" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">Attention scores</a></span></li>
   </ul>
-  <!-- <p>All errors are my own. Please refer to the original texts for complete and authoritative treatment.</p> -->
 </div>
 
 
-<p class="page-note">
-  You can also <a href="{{ '/assets/jupyter/llm_tutorial/LLM4Psycholinguists_Part2.ipynb' | relative_url }}" download>download this notebook</a> and run it yourself.
-</p>
+<!-- <p class="page-note">
+  You can also <a class="page-link-in-text" href="{{ '/assets/jupyter/llm_tutorial/LLM4Psycholinguists_Part2.ipynb' | relative_url }}" download>download this notebook</a> and run it yourself.
+</p> -->
+
+<a class="download-button" href="{{ '/assets/downloads/llm_tutorial/LLM4Psycholinguists_Part2.zip' | relative_url }}" download>
+  <i class="fa-solid fa-download"></i> Download this notebook
+</a>
+
+<!-- <a class="download-button" href="{{ '/assets/downloads/llm_tutorial/LLM4Psycholinguists_Part2.zip' | relative_url }}" download>
+  Download this notebook <i class="fa-solid fa-arrow-right"></i>
+</a> -->
 
 
 <span class="back-link">
@@ -44,6 +51,11 @@ nav: false
 
 
 <!-- <p>&nbsp;</p> -->
+
+<span class="part-nav-link" style="display: flex; justify-content: flex-end;">
+  <a href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">Next: Part 4</a>
+  <i class="fa-solid fa-arrow-right"></i>
+</span>
 
 ---
 

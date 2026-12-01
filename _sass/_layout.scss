@@ -118,7 +118,7 @@ h1 em, h2 em {
     left: 0;
     width: 100%;
     height: 3px;
-    background-color: #643615;
+    background-color: var(--global-theme-color);
   }
 }
 
@@ -131,7 +131,7 @@ h1 em, h2 em {
   // font-family: 'EB Garamond', sans-serif !important;
   font-weight: 700;
   // font-style: italic;
-  color: #643615; // Font color
+  color: var(--global-theme-color); // Font color
 
   position: relative;
   display: inline-block;
@@ -144,7 +144,7 @@ h1 em, h2 em {
     bottom: -2.5px;
     width: 100%;
     height: 11.5px;
-    background-color: #F1EEE6;
+    background-color: var(--global-box-color-light);
     // background-color: #643615;
     // opacity: 0.25; // 50% opacity
     z-index: -1;
@@ -157,7 +157,7 @@ h1 em, h2 em {
   font-family: 'Poppins', sans-serif !important;
   font-weight: 400 !important;
   font-size: 0.9rem !important;
-  color: #643615 !important; // Font color
+  color: var(--global-theme-color) !important; // Font color
 
   position: relative;
   display: inline-block;
@@ -170,29 +170,43 @@ h1 em, h2 em {
     bottom: -0.5px;
     width: 100%;
     height: 3px;
-    background-color: #643615;
-    // background-color: #643615;
+    background-color: var(--global-theme-color);
     z-index: -1;
+    transform-origin: center;               // ← grow from the middle
+    transition: transform 0.25s ease-out;
+  }
+
+  &:hover {
+    text-decoration: none;             // stop the theme adding a second underline on hover
+  }
+
+  &:hover::after {
+    transform: scaleY(1.72);
   }
 }
 
 .page-link-in-text {
-  color: #643615 !important;
+  color: var(--global-theme-color) !important;
 
   text-decoration: underline !important;
-  text-decoration-color: #643615 !important;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 2px;
-  text-decoration-skip-ink: auto;
+  text-decoration-color: var(--global-theme-color) !important;
+  text-decoration-thickness: 1.6px;
+  text-underline-offset: 2.2px;
+  // text-decoration-skip-ink: auto;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.page-link-in-text:hover,
+.notebook-download a:hover {
+  text-decoration-thickness: 3px !important;
 }
 
 
 .highlight-in-text {
-  // font-family: 'Montserrat', sans-serif !important;
   font-family: 'Poppins', sans-serif !important;
   font-weight: 700 !important;
   font-size: 0.9rem !important;
-  color: #643615 !important; // Font color
+  color: var(--global-theme-color) !important; // Font color
 
   position: relative;
   display: inline-block;
@@ -205,7 +219,7 @@ h1 em, h2 em {
     bottom: -0.5px;
     width: 100%;
     height: 3px;
-    background-color: #F1EEE6;
+    background-color: var(--global-box-color-light);
     // background-color: #643615;
     z-index: -1;
   }
@@ -216,16 +230,13 @@ h1 em, h2 em {
   font-family: 'Poppins', sans-serif !important;
   font-weight: 700;
   font-size: 1.18rem;
-  color: #643615; // Font color
+  color: var(--global-theme-color); // Font color
 
   position: relative;
   display: inline-block;
   z-index: 0;
 
   margin-top: 0.8rem; // space above the header
-}
-html[data-theme="dark"] .subsection-header {
-  color: var(--global-theme-color);
 }
 
 
@@ -234,7 +245,7 @@ html[data-theme="dark"] .subsection-header {
   font-weight: 400;
   font-size: 0.9rem;
   line-height: 1.5;
-  color: #555555;
+  color: var(--global-text-color-greyish);
 }
 
 
@@ -242,7 +253,8 @@ html[data-theme="dark"] .subsection-header {
 .page-note {
   font-size: 0.9rem;
   font-weight: 400;
-  color: #555555;
+  // color: #555555;
+  color: var(--global-text-color-greyish);
 
   &,
   p, li, em, a {
@@ -266,6 +278,7 @@ html[data-theme="dark"] .page-note {
 
 .back-link {
   font-family: 'Poppins', sans-serif;
+  font-weight: 400;
   display: inline-flex;
   align-items: center;
   font-size: 0.95rem;
@@ -277,6 +290,94 @@ html[data-theme="dark"] .page-note {
     color: inherit;
   }
 }
+
+
+.part-nav-link {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.95rem;
+  gap: 0.4em;
+  color: var(--global-text-color-light);  // the color for both the arrow and the text
+
+  i,
+  a {
+    color: inherit !important;    // both follow the wrapper's color, theme's a:hover can't override
+    transition: color 0.2s ease;
+  }
+
+  &:hover {
+    color: var(--global-theme-color);   // text and arrow change together
+  }
+}
+
+
+.part-list {
+  list-style: none;              // remove the dot
+  padding-left: 2.2em;           // room for the arrow
+
+  li {
+    position: relative;
+    color: var(--global-text-color-greyish) !important;   // label + title both inherit this
+
+    &::before {
+      content: "❯";
+      color: var(--global-theme-color) !important;
+      position: absolute;
+      left: -1.4em;
+      top: 0.15em;               // nudge until it looks centered on the first line
+      font-size: 0.85em;
+      color: inherit;            // or var(--global-theme-color) for an accent
+    }
+  }
+
+  .part-label {
+    display: inline-block;
+    color: var(--global-text-color-greyish);
+    width: 4.2em;
+    vertical-align: top;
+  }
+
+  .part-title {
+    display: inline-block;
+    color: var(--global-text-color-greyish);
+    width: calc(100% - 4.2em);   // the rest of the line
+    vertical-align: top;         // first lines of label and title stay aligned
+  }
+}
+
+
+.download-button {
+  display: inline-flex;                 // was inline-block
+  align-items: center;                  // keeps icon and text vertically centered
+  gap: 0.6em;                           // ← space between icon and text
+  padding: 0.5rem 1.1rem;
+  border-radius: 0;
+  background-color: var(--global-theme-color);
+  color: var(--global-bg-color);
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8em !important;
+  font-weight: 300 !important;
+  transition: color 0.2s ease, border-color 0.2s ease;
+
+  i {
+    font-size: 1.1em;                   // ← icon size (was 0.85em)
+    transition: transform 0.2s ease;
+  }
+
+  &:hover {
+    color: var(--global-bg-color);
+    border-color: var(--global-theme-color);
+    text-decoration: none;
+
+    i {
+      transform: translateY(2px);       // icon nudges down on hover
+    }
+  }
+}
+
 
 
 blockquote.shorter {
@@ -304,8 +405,8 @@ ol.research-goals-list {
   font-size: 0.95rem !important;
   font-weight: 400 !important;
 
-  // background-color: #F0F0F0; // Light grey background
-  background-color: #F1EEE6;
+  // background-color: #F1EEE6;
+  background-color: var(--global-box-color-light);
   border: none;
   border-radius: 0;          // Square corners (optional)
 
@@ -322,7 +423,7 @@ ol.research-goals-list {
   li {
     // color: #555555 !important;
     // color: #FFFFFF !important;
-    color: #000000 !important;
+    color: var(--global-text-color) !important;
     margin-bottom: 0.8rem;
     line-height: 1.4;
   }
@@ -330,7 +431,7 @@ ol.research-goals-list {
   li::marker {
     // color: #555555 !important;
     // color: #FFFFFF !important;
-    color: #000000 !important;
+    color: var(--global-text-color) !important;
   }
 
   li:last-child {
@@ -371,7 +472,7 @@ ol.research-goals-list {
   font-family: 'Poppins', sans-serif;
   font-weight: 500;
   font-size: 0.91rem;
-  color: #643615;
+  color: var(--global-theme-color);
 }
 
 
@@ -428,9 +529,9 @@ ol.research-goals-list {
 }
 
 .navbar-brand.title {
-  // font-family: 'EB Garamond', serif;
   // color: #643615 !important;
-  color: #555555 !important;
+  // color: #555555 !important;
+  color: var(--global-text-color-light) !important;
   text-transform: uppercase;
   letter-spacing: 0.3em;   // a little extra spacing makes caps look much better
   font-size: 1.1em;
@@ -443,9 +544,19 @@ ol.research-goals-list {
 .resource-list {
   list-style: none;          // remove the default dot
   padding-left: 2.2em;
+  margin-top: 1.2em;        // ← space above the list
+
+  // ── tweak these two ──
+  --item-line-height: 1.2;   // line spacing within one item (wrapped lines)
+  --item-gap: 0.6em;         // space between items
 
   li {
     position: relative;
+    line-height: var(--item-line-height);
+
+    & + li {
+      margin-top: var(--item-gap);   // gap only between items, not above the first one
+    }
 
     // custom marker in front of each item
     &::before {
@@ -456,7 +567,6 @@ ol.research-goals-list {
       font-size: 0.9em;        // heavy chevron is chunky, a bit smaller looks refined
       // line-height: 1;
       color: var(--global-theme-color);    // or var(--global-text-color-light) for grey
-      // color: #F1EEE6;    // or var(--global-text-color-light) for grey
     }
   }
 
@@ -473,9 +583,11 @@ ol.research-goals-list {
     &:hover {
       color: var(--global-theme-color);
       text-decoration-color: var(--global-theme-color);
+      text-decoration-thickness: 2.5px;   // ← thicker on hover
     }
   }
 }
+
 
 // CV box
 .cv-button {
@@ -490,7 +602,7 @@ ol.research-goals-list {
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
   font-size: 0.8em !important;
-  font-weight: 400 !important;
+  font-weight: 300 !important;
   transition: color 0.2s ease, border-color 0.2s ease;
 
   i {
