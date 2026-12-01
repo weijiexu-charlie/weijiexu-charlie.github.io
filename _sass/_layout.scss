@@ -187,7 +187,6 @@ h1 em, h2 em {
 
 .page-link-in-text {
   color: var(--global-theme-color) !important;
-
   text-decoration: underline !important;
   text-decoration-color: var(--global-theme-color) !important;
   text-decoration-thickness: 1.6px;
@@ -199,6 +198,24 @@ h1 em, h2 em {
 .page-link-in-text:hover,
 .notebook-download a:hover {
   text-decoration-thickness: 3px !important;
+}
+
+
+.page-link-in-text-greyish {
+  color: var(--global-text-color-greyish) !important;
+  text-decoration-line: underline !important;          // longhand, doesn't reset thickness
+  text-decoration-color: var(--global-text-color-greyish) !important;
+  text-decoration-thickness: 1.6px !important;
+  text-underline-offset: 2.2px;
+  transition: color 0.2s ease,
+              text-decoration-color 0.2s ease,
+              text-decoration-thickness 0.25s ease-out;
+
+  &:hover {
+    color: var(--global-theme-color) !important;
+    text-decoration-color: var(--global-theme-color) !important;
+    text-decoration-thickness: 3px !important;
+  }
 }
 
 

@@ -12,9 +12,9 @@ nav: false
   <ul class="part-list">
     <li><span class="part-label">Part 0:</span><span class="part-title">Preparation</span></li>
     <li><span class="part-label">Part 1:</span><span class="part-title">Basics</span></li>
-    <li><span class="part-label">Part 2:</span><span class="part-title"><a class="page-link-in-text" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part2/' | relative_url }}">Surprisals for controlled experiment stimuli</a></span></li>
+    <li><span class="part-label">Part 2:</span><span class="part-title"><a class="page-link-in-text-greyish" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part2/' | relative_url }}">Surprisals for controlled experiment stimuli</a></span></li>
     <li><span class="part-label">Part 3:</span><span class="part-title">Surprisals for large-scale naturalistic corpus data</span></li>
-    <li><span class="part-label">Part 4:</span><span class="part-title"><a class="page-link-in-text" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">Attention scores</a></span></li>
+    <li><span class="part-label">Part 4:</span><span class="part-title"><a class="page-link-in-text-greyish" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">Attention scores</a></span></li>
   </ul>
 </div>
 
