@@ -10,7 +10,7 @@ nav: false
   <p>These are my personal study notes based on:</p>
   <ul>
     <li>Chapter 11 of <em>Elements of Information Theory</em> (Cover &amp; Thomas, 2nd ed.)</li>
-    <li><a href="https://arxiv.org/abs/1705.01064"><em>A Tutorial on Fisher Information</em></a> (Ly et al., 2017)</li>
+    <li><a class="page-link-in-text-greyish" href="https://arxiv.org/abs/1705.01064">A Tutorial on Fisher Information</a> (Ly et al., 2017)</li>
   </ul>
   <p>All errors are my own. Please refer to the original texts for complete and authoritative treatment.</p>
 </div>

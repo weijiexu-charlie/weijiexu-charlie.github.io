@@ -21,9 +21,9 @@ flush_cover: true # cover image sits directly under the menu bar
 
 <!-- <p>&nbsp;</p> -->
 
-- <a href="{{ '/resources/basics/' | relative_url }}">Information Theory Basics</a>
-- <a href="{{ '/resources/fisher-information/' | relative_url }}">Fisher Information</a>
-- <a href="{{ '/resources/predictive-coding/' | relative_url }}">Variational Free Energy and Predictive Coding</a>
+- <a class="page-link-in-text-global-text-color" href="{{ '/resources/basics/' | relative_url }}">Information Theory Basics</a>
+- <a class="page-link-in-text-global-text-color" href="{{ '/resources/fisher-information/' | relative_url }}">Fisher Information</a>
+- <a class="page-link-in-text-global-text-color" href="{{ '/resources/predictive-coding/' | relative_url }}">Variational Free Energy and Predictive Coding</a>
 {: .resource-list }
 
 
@@ -33,6 +33,6 @@ flush_cover: true # cover image sits directly under the menu bar
 
 <!-- <p>&nbsp;</p> -->
 
-- <a href="{{ '/resources/llm-tutorial/llm4psycholinguists_part2/' | relative_url }}">LLMs for Psycholinguists (Part 2): Surprisals for controlled experiment stimuli</a>
-- <a href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">LLMs for Psycholinguists (Part 4): Attention scores</a>
+- <a class="page-link-in-text-global-text-color" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part2/' | relative_url }}">LLMs for Psycholinguists (Part 2): Surprisals for controlled experiment stimuli</a>
+- <a class="page-link-in-text-global-text-color" href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">LLMs for Psycholinguists (Part 4): Attention scores</a>
 {: .resource-list }

@@ -9,9 +9,9 @@ nav: false
 <div class="page-note">
   <p>These are my personal study notes based on:</p>
   <ul>
-    <li><a href="https://doi.org/10.1016/j.jml.2025.104705"><em>A predictive coding model for online sentence processing</em></a> (Ohams et al., 2026)</li>
-    <li><a href="https://doi.org/10.1016/j.jmp.2017.09.004"><em>The free energy principle for action and perception: A mathematical review</em></a> (Buckley et al., 2017)</li>
-    <li><a href="https://doi.org/10.1371/journal.pcbi.1011183"><em>Predictive coding networks for temporal prediction</em></a> (Millidge et al., 2024)</li>
+    <li><a class="page-link-in-text-greyish" href="https://doi.org/10.1016/j.jml.2025.104705">A predictive coding model for online sentence processing</a> (Ohams et al., 2026)</li>
+    <li><a class="page-link-in-text-greyish" href="https://doi.org/10.1016/j.jmp.2017.09.004">The free energy principle for action and perception: A mathematical review</a> (Buckley et al., 2017)</li>
+    <li><a class="page-link-in-text-greyish" href="https://doi.org/10.1371/journal.pcbi.1011183">Predictive coding networks for temporal prediction</a> (Millidge et al., 2024)</li>
   </ul>
   <p>All errors are my own. Please refer to the original texts for complete and authoritative treatment.</p>
 </div>

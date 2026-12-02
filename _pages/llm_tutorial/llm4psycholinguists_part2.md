@@ -52,7 +52,7 @@ nav: false
 
 <!-- <p>&nbsp;</p> -->
 
-<span class="part-nav-link" style="display: flex; justify-content: flex-end;">
+<span class="part-nav-link part-nav-link--right">
   <a href="{{ '/resources/llm-tutorial/llm4psycholinguists_part4/' | relative_url }}">Next: Part 4</a>
   <i class="fa-solid fa-arrow-right"></i>
 </span>

@@ -11,7 +11,11 @@
   --global-text-color: #{$black-color};
   --global-text-color-light: #{$grey-color};
   --global-text-color-greyish: #555555;
-  --global-theme-color: #{$russet-color};
+  // --global-theme-color: #{$russet-color};
+  // --global-theme-color: #{$brick-color};
+  // --global-theme-color: #{$rust-color};
+  // --global-theme-color: #{$pine-color};
+  --global-theme-color: #{$walnut-color};
   --global-hover-color: #{$russet-color};
   --global-hover-text-color: #{$white-color};
   --global-footer-bg-color: #{$grey-color-dark};
@@ -32,6 +36,8 @@
   --global-newsletter-text-color: #{$black-color};
 
   --global-box-color-light: #F1EEE6;
+  // --global-box-color-light: #{$bone-color};
+  // --global-box-color-light: #{$warm-cream-color};
 
   --global-tip-block: #42b983;
   --global-tip-block-bg: #e2f5ec;

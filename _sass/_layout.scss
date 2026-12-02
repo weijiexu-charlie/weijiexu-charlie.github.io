@@ -185,19 +185,55 @@ h1 em, h2 em {
   }
 }
 
+// .page-link-in-text {
+//   color: var(--global-theme-color) !important;
+//   text-decoration: underline !important;
+//   text-decoration-color: var(--global-theme-color) !important;
+//   text-decoration-thickness: 1.6px;
+//   text-underline-offset: 2.2px;
+//   // text-decoration-skip-ink: auto;
+//   transition: color 0.2s ease, border-color 0.2s ease;
+// }
+
+// .page-link-in-text:hover,
+// .notebook-download a:hover {
+//   text-decoration-thickness: 3px !important;
+// }
+
+
 .page-link-in-text {
   color: var(--global-theme-color) !important;
-  text-decoration: underline !important;
+  text-decoration-line: underline !important;          // longhand, doesn't reset thickness
   text-decoration-color: var(--global-theme-color) !important;
-  text-decoration-thickness: 1.6px;
-  text-underline-offset: 2.2px;
-  // text-decoration-skip-ink: auto;
-  transition: color 0.2s ease, border-color 0.2s ease;
+  text-decoration-thickness: 1.6px !important;
+  text-underline-offset: 2.5px;
+  transition: color 0.2s ease,
+              text-decoration-color 0.2s ease,
+              text-decoration-thickness 0.25s ease-out;
+
+  &:hover {
+    color: var(--global-theme-color) !important;
+    text-decoration-color: var(--global-theme-color) !important;
+    text-decoration-thickness: 3px !important;
+  }
 }
 
-.page-link-in-text:hover,
-.notebook-download a:hover {
-  text-decoration-thickness: 3px !important;
+
+.page-link-in-text-global-text-color {
+  color: var(--global-text-color) !important;
+  text-decoration-line: underline !important;          // longhand, doesn't reset thickness
+  text-decoration-color: var(--global-text-color) !important;
+  text-decoration-thickness: 1.6px !important;
+  text-underline-offset: 2.5px;
+  transition: color 0.2s ease,
+              text-decoration-color 0.2s ease,
+              text-decoration-thickness 0.25s ease-out;
+
+  &:hover {
+    color: var(--global-theme-color) !important;
+    text-decoration-color: var(--global-theme-color) !important;
+    text-decoration-thickness: 3px !important;
+  }
 }
 
 
@@ -293,6 +329,7 @@ html[data-theme="dark"] .page-note {
 }
 
 
+
 .back-link {
   font-family: 'Poppins', sans-serif;
   font-weight: 400;
@@ -300,11 +337,35 @@ html[data-theme="dark"] .page-note {
   align-items: center;
   font-size: 0.95rem;
   gap: 0.4em;
-  color: var(--global-theme-color);  // the color for both the arrow and the text
+  color: var(--global-theme-color);
+  text-decoration: none;
+
+  // Fake "gradual bold": a stroke in the text color that grows on hover
+  -webkit-text-stroke: 0 currentColor;
+  transition: -webkit-text-stroke-width 0.25s ease;
 
   i,
   a {
     color: inherit;
+  }
+
+  i {
+    -webkit-text-stroke: 0;          // keep the icon itself unchanged
+    transition: transform 0.25s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
+    -webkit-text-stroke-width: 0.5px;   // raise for bolder, ~0.5px max
+
+    a {
+      text-decoration: none;
+    }
+
+    // Move each arrow in the direction it points
+    i[class*="left"]  { transform: translateX(-0.25em); }
+    i[class*="right"] { transform: translateX(0.25em); }
   }
 }
 
@@ -316,18 +377,46 @@ html[data-theme="dark"] .page-note {
   align-items: center;
   font-size: 0.95rem;
   gap: 0.4em;
-  color: var(--global-text-color-light);  // the color for both the arrow and the text
+  color: var(--global-text-color-light);
+  text-decoration: none;
+
+  // Fake "gradual bold": a stroke in the text color that grows on hover
+  -webkit-text-stroke: 0 currentColor;
+  transition: -webkit-text-stroke-width 0.25s ease;
 
   i,
   a {
-    color: inherit !important;    // both follow the wrapper's color, theme's a:hover can't override
-    transition: color 0.2s ease;
+    color: inherit;
   }
 
-  &:hover {
+  i {
+    -webkit-text-stroke: 0;          // keep the icon itself unchanged
+    transition: transform 0.25s ease;
+  }
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: none;
     color: var(--global-theme-color);   // text and arrow change together
+    -webkit-text-stroke-width: 0.5px;   // raise for bolder, ~0.5px max
+
+    a {
+      text-decoration: none;
+    }
+
+    // Move each arrow in the direction it points
+    i[class*="left"]  { transform: translateX(-0.25em); }
+    i[class*="right"] { transform: translateX(0.25em); }
   }
 }
+
+// Right-aligned variant: shrink to the content and push to the right
+.part-nav-link--right {
+  display: flex;
+  width: fit-content;
+  margin-left: auto;
+}
+
 
 
 .part-list {
@@ -365,10 +454,11 @@ html[data-theme="dark"] .page-note {
 }
 
 
+
 .download-button {
-  display: inline-flex;                 // was inline-block
-  align-items: center;                  // keeps icon and text vertically centered
-  gap: 0.6em;                           // ← space between icon and text
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
   padding: 0.5rem 1.1rem;
   border-radius: 0;
   background-color: var(--global-theme-color);
@@ -377,20 +467,28 @@ html[data-theme="dark"] .page-note {
   font-family: 'Poppins', sans-serif;
   font-size: 0.8em !important;
   font-weight: 300 !important;
-  transition: color 0.2s ease, border-color 0.2s ease;
+
+  // Fake "gradual bold": a stroke in the text color that grows on hover
+  -webkit-text-stroke: 0 currentColor;
+  transition: color 0.2s ease,
+              border-color 0.2s ease,
+              -webkit-text-stroke-width 0.25s ease;
 
   i {
-    font-size: 1.1em;                   // ← icon size (was 0.85em)
+    font-size: 1.1em;
+    -webkit-text-stroke: 0;              // keep the icon itself unchanged
     transition: transform 0.2s ease;
   }
 
-  &:hover {
+  &:hover,
+  &:focus-visible {
     color: var(--global-bg-color);
     border-color: var(--global-theme-color);
     text-decoration: none;
+    -webkit-text-stroke-width: 0.5px;    // thickness on hover
 
     i {
-      transform: translateY(2px);       // icon nudges down on hover
+      transform: translateY(2px);        // icon nudges down on hover
     }
   }
 }
@@ -590,52 +688,47 @@ ol.research-goals-list {
   a {
     // font-family: 'Poppins', sans-serif !important;
     font-size: 1.08em;
-    color: var(--global-text-color);
-    text-decoration: underline;
-    text-decoration-color: var(--global-text-color);
-    text-decoration-thickness: 1.6px;
-    text-underline-offset: 2px;        // space between text and line
-    transition: color 0.2s ease, text-decoration-color 0.2s ease;
-
-    &:hover {
-      color: var(--global-theme-color);
-      text-decoration-color: var(--global-theme-color);
-      text-decoration-thickness: 2.5px;   // ← thicker on hover
-    }
+    // color: var(--global-text-color);
   }
 }
 
 
 // CV box
+
 .cv-button {
   display: inline-block;
   margin-top: 0.5rem;
   padding: 0.5rem 1.1rem;
-  // border: 1.5px solid var(--global-text-color);
-  border-radius: 0;                     // square corners, like your covers
+  border-radius: 0;
   background-color: var(--global-theme-color);
-  color: var(--global-bg-color);          // white in light mode, dark in dark mode
-  // color: var(--global-text-color);
+  color: var(--global-bg-color);
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
   font-size: 0.8em !important;
   font-weight: 300 !important;
-  transition: color 0.2s ease, border-color 0.2s ease;
+
+  // Fake "gradual bold": a stroke in the text color that grows on hover
+  -webkit-text-stroke: 0 currentColor;
+  transition: color 0.2s ease,
+              border-color 0.2s ease,
+              -webkit-text-stroke-width 0.25s ease;
 
   i {
     margin-left: 0.4em;
     font-size: 0.85em;
+    -webkit-text-stroke: 0;              // keep the icon itself unchanged
     transition: transform 0.2s ease;
   }
 
-  &:hover {
-    // color: var(--global-theme-color);
-    color: var(--global-bg-color);        // keep the text color unchanged
+  &:hover,
+  &:focus-visible {
+    color: var(--global-bg-color);
     border-color: var(--global-theme-color);
-    text-decoration: none;              // override the theme's hover underline
+    text-decoration: none;
+    -webkit-text-stroke-width: 0.5px;    // thickness on hover
 
     i {
-      transform: translateX(3px);       // arrow nudges right on hover
+      transform: translateX(3px);        // arrow nudges right on hover
     }
   }
 }
@@ -762,39 +855,6 @@ body:has(.cover-full) {
 
 
 
-
-// // 南北东西路 cover: always full screen width, on every device
-// .cover-full {
-//   width: 100vw;
-//   max-width: 100vw;
-//   margin-left: calc(50% - 50vw);   // pull the image out to the left screen edge
-// }
-
-// // prevent a tiny sideways scroll caused by the vertical scrollbar
-// body:has(.cover-full) {
-//   overflow-x: clip;
-// }
-
-// .cover-full {
-//   width: 100vw;
-//   max-width: 100vw;
-//   margin-left: calc(50% - 50vw);
-//   max-height: 75vh;               // at most 75% of the screen height
-//   object-fit: contain;            // shrink to fit, never crop
-//   object-position: right center;  // stick the image to the right edge
-//   background-color: var(--global-theme-color);
-//   // background-color: #000;         // fill the leftover space on the left
-// }
-
-
-// .cover-full {
-//   width: 100vw;
-//   max-width: 100vw;
-//   margin-left: calc(50% - 50vw);
-//   max-height: 75vh;          // at most 75% of the screen height
-//   object-fit: cover;         // crop instead of squashing
-//   object-position: center 40%;
-// }
 
 
 
